@@ -34,78 +34,79 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-class ShowDataDetails
-	: public QWidget
+class ShowDataDetails : public QWidget
 {
 public:
-	ShowDataDetails(QWidget *parent);
+  ShowDataDetails(QWidget* parent);
 
-	virtual void Clear();
-	virtual bool GetDirty() const {return m_Dirty;}
-	virtual void SetDirty() {Clear(); m_Dirty=true;}
-	virtual unsigned int GetTargetType() const {return m_TargetType;}
-	virtual void SetTargetType(unsigned int targetType);
-	virtual void Update(const EosSyncData::TARGETLIST_DATA &targetListData);
+  virtual void Clear();
+  virtual bool GetDirty() const { return m_Dirty; }
+  virtual void SetDirty()
+  {
+    Clear();
+    m_Dirty = true;
+  }
+  virtual unsigned int GetTargetType() const { return m_TargetType; }
+  virtual void SetTargetType(unsigned int targetType);
+  virtual void Update(const EosSyncData::TARGETLIST_DATA& targetListData);
 
-	virtual QSize sizeHint() const {return QSize(600,480);}
+  virtual QSize sizeHint() const { return QSize(600, 480); }
 
 protected:
-	QTextEdit		*m_Text;
-	bool			m_Dirty;
-	unsigned int	m_TargetType;
+  QTextEdit* m_Text;
+  bool m_Dirty;
+  unsigned int m_TargetType;
 
-	virtual void resizeEvent(QResizeEvent *e);
+  virtual void resizeEvent(QResizeEvent* e);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
 
-class TargetButton
-	: public QPushButton
+class TargetButton : public QPushButton
 {
-	Q_OBJECT
+  Q_OBJECT
 
 public:
-	TargetButton(unsigned int targetType, const QString &text, QWidget *parent);
+  TargetButton(unsigned int targetType, const QString& text, QWidget* parent);
 
 signals:
-	void targetClicked(unsigned int targetType);
+  void targetClicked(unsigned int targetType);
 
 private slots:
-	void onClicked(bool checked);
+  void onClicked(bool checked);
 
 protected:
-	unsigned int	m_TargetType;
+  unsigned int m_TargetType;
 };
 
 ////////////////////////////////////////////////////////////////////////////////
 
-class ShowDataGrid
-	: public QWidget
+class ShowDataGrid : public QWidget
 {
-	Q_OBJECT
+  Q_OBJECT
 
 public:
-	ShowDataGrid(QWidget *parent);
+  ShowDataGrid(QWidget* parent);
 
-	virtual void Update(EosSyncLib &eosSyncLib);
+  virtual void Update(EosSyncLib& eosSyncLib);
 
-	static void TimestampToStr(const time_t &timestamp, QString &str);
+  static void TimestampToStr(const time_t& timestamp, QString& str);
 
 private slots:
-	void onTargetClicked(unsigned int targetType);
+  void onTargetClicked(unsigned int targetType);
 
 protected:
-	struct sWidgetGroup
-	{
-		QLabel			*label;
-		QProgressBar	*progress;
-		QLabel			*count;
-		QLabel			*timestamp;
-		TargetButton	*button;
-	};
+  struct sWidgetGroup
+  {
+    QLabel* label;
+    QProgressBar* progress;
+    QLabel* count;
+    QLabel* timestamp;
+    TargetButton* button;
+  };
 
-	sWidgetGroup	m_WidgetGroups[EosTarget::EOS_TARGET_COUNT];
-	ShowDataDetails	*m_Details;
+  sWidgetGroup m_WidgetGroups[EosTarget::EOS_TARGET_COUNT];
+  ShowDataDetails* m_Details;
 };
 
 ////////////////////////////////////////////////////////////////////////////////

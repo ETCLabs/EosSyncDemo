@@ -28,44 +28,39 @@
 
 int main(int argc, char* argv[])
 {
-	EosTimer::Init();
+  EosTimer::Init();
 
-	QApplication app(argc, argv);
-	
-#ifndef WIN32
-	QDir dir( app.applicationDirPath() );
-	dir.cdUp();
-	dir.cd("Plugins");
-	app.setLibraryPaths( QStringList(dir.canonicalPath()) );
-#endif
+  QApplication app(argc, argv);
 
-	app.setDesktopSettingsAware(false);
-	app.setStyle(new QPlastiqueStyle());
+  app.setDesktopSettingsAware(false);
+  app.styleHints()->setColorScheme(Qt::ColorScheme::Dark);
+  app.setStyle(QStyleFactory::create("Fusion"));
 
-	QPalette pal;
-	pal.setColor(QPalette::Window, QColor(40,40,40));
-	pal.setColor(QPalette::WindowText, TEXT_COLOR);
-	pal.setColor(QPalette::Disabled, QPalette::WindowText, MUTED_COLOR);
-	pal.setColor(QPalette::Base, QColor(60,60,60));
-	pal.setColor(QPalette::Button, QColor(60,60,60));
-	pal.setColor(QPalette::Light, pal.color(QPalette::Button).lighter(20));
-	pal.setColor(QPalette::Midlight, pal.color(QPalette::Button).lighter(10));
-	pal.setColor(QPalette::Dark, pal.color(QPalette::Button).darker(20));
-	pal.setColor(QPalette::Mid, pal.color(QPalette::Button).darker(10));
-	pal.setColor(QPalette::Text, TEXT_COLOR);
-	pal.setColor(QPalette::Disabled, QPalette::Text, MUTED_COLOR);
-	pal.setColor(QPalette::Highlight, QColor(80,80,80));
-	pal.setColor(QPalette::HighlightedText, QColor(255,142,51));
-	pal.setColor(QPalette::ButtonText, TEXT_COLOR);
-	pal.setColor(QPalette::Disabled, QPalette::ButtonText, MUTED_COLOR);
-	app.setPalette(pal);
+  QPalette pal;
+  pal.setColor(QPalette::Window, QColor(40, 40, 40));
+  pal.setColor(QPalette::WindowText, TEXT_COLOR);
+  pal.setColor(QPalette::Disabled, QPalette::WindowText, MUTED_COLOR);
+  pal.setColor(QPalette::Base, QColor(60, 60, 60));
+  pal.setColor(QPalette::Disabled, QPalette::Base, QColor(40, 40, 40));
+  pal.setColor(QPalette::Button, QColor(30, 30, 30));
+  pal.setColor(QPalette::Light, pal.color(QPalette::Button).lighter(20));
+  pal.setColor(QPalette::Midlight, pal.color(QPalette::Button).lighter(10));
+  pal.setColor(QPalette::Dark, pal.color(QPalette::Button).darker(20));
+  pal.setColor(QPalette::Mid, pal.color(QPalette::Button).darker(10));
+  pal.setColor(QPalette::Text, TEXT_COLOR);
+  pal.setColor(QPalette::Disabled, QPalette::Text, MUTED_COLOR);
+  pal.setColor(QPalette::Highlight, QColor(80, 80, 80));
+  pal.setColor(QPalette::HighlightedText, QColor(255, 142, 51));
+  pal.setColor(QPalette::ButtonText, TEXT_COLOR);
+  pal.setColor(QPalette::Disabled, QPalette::ButtonText, MUTED_COLOR);
+  app.setPalette(pal);
 
-	MainWindow *mainWindow = new MainWindow();
-	mainWindow->show();
-	int result = app.exec();
-	delete mainWindow;
+  MainWindow* mainWindow = new MainWindow();
+  mainWindow->show();
+  int result = app.exec();
+  delete mainWindow;
 
-	return result;
+  return result;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
