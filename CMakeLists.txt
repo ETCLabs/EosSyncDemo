@@ -45,10 +45,8 @@ set(EOS_SYNC_LIB_SOURCES
   "../EosSyncLib/EosSyncLib/EosSyncLib.cpp"
   "../EosSyncLib/EosSyncLib/EosLog.cpp"
   "../EosSyncLib/EosSyncLib/EosTcp.cpp"
-  "../EosSyncLib/EosSyncLib/EosTcp_Win.cpp"
   "../EosSyncLib/EosSyncLib/EosTimer.cpp"
   "../EosSyncLib/EosSyncLib/EosUdp.cpp"  
-  "../EosSyncLib/EosSyncLib/EosUdp_Win.cpp"
   "../EosSyncLib/EosSyncLib/OSCParser.cpp"
   "../EosSyncLib/EosSyncLib/EosOsc.cpp"
 )

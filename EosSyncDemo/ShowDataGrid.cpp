@@ -32,9 +32,7 @@ ShowDataDetails::ShowDataDetails(QWidget* parent)
   m_Text->setReadOnly(true);
   m_Text->setWordWrapMode(QTextOption::NoWrap);
   m_Text->setTabStopDistance(20);
-  QFont fnt("Monospace");
-  fnt.setStyleHint(QFont::TypeWriter);
-  m_Text->setFont(fnt);
+  m_Text->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
 }
 
 ////////////////////////////////////////////////////////////////////////////////

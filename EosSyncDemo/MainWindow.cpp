@@ -210,9 +210,7 @@ MainWindow::MainWindow(QWidget* parent /*=0*/, Qt::WindowFlags f /*=Qt::WindowFl
   m_Log->setPalette(logPal);
   m_Log->setSelectionMode(QAbstractItemView::NoSelection);
   m_Log->setMovement(QListView::Static);
-  QFont fnt("Monospace");
-  fnt.setStyleHint(QFont::TypeWriter);
-  m_Log->setFont(fnt);
+  m_Log->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
   logLayout->addWidget(m_Log, 0, 0, 1, 2);
 
   QPushButton* button = new QPushButton("Clear Log", logBase);
