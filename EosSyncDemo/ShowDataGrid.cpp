@@ -202,6 +202,10 @@ ShowDataGrid::ShowDataGrid(QWidget* parent)
   : QWidget(parent)
   , m_Details(0)
 {
+  QPalette pal = palette();
+  pal.setColor(QPalette::Window, QColor(35, 35, 35));
+  setPalette(pal);
+
   QGridLayout* layout = new QGridLayout(this);
   layout->addItem(new QSpacerItem(1, 1, QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding), 0, 0);
 
@@ -237,7 +241,7 @@ ShowDataGrid::ShowDataGrid(QWidget* parent)
     group.timestamp->setPalette(timestampPal);
     layout->addWidget(group.timestamp, row, 4);
 
-    group.button = new TargetButton(i, "+", this);
+    group.button = new TargetButton(i, "...", this);
     QSize buttonSize(group.button->sizeHint());
     group.button->setFixedSize(buttonSize.height(), buttonSize.height());
     connect(group.button, SIGNAL(targetClicked(unsigned int)), this, SLOT(onTargetClicked(unsigned int)));

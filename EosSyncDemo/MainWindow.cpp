@@ -32,7 +32,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-#define APP_VERSION "0.3"
+#define APP_VERSION "1.0.0.4"
 #define SETTING_IP "IP"
 #define SETTING_PORT "Port"
 #define SETTING_SEND_TEXT "SendText"
@@ -176,7 +176,7 @@ MainWindow::MainWindow(QWidget* parent /*=0*/, Qt::WindowFlags f /*=Qt::WindowFl
   m_Port = new QSpinBox(this);
   m_Port->setMinimum(0);
   m_Port->setMaximum(0xffff);
-  m_Port->setValue(m_Settings.value(SETTING_PORT, EosSyncLib::DEFAULT_PORT).toUInt());
+  m_Port->setValue(m_Settings.value(SETTING_PORT, 3037).toUInt());
   layout->addWidget(m_Port, row, 3);
 
   m_StartStopButton = new QPushButton(this);
@@ -206,7 +206,7 @@ MainWindow::MainWindow(QWidget* parent /*=0*/, Qt::WindowFlags f /*=Qt::WindowFl
 
   m_Log = new QListWidget(logBase);
   QPalette logPal(m_Log->palette());
-  logPal.setColor(QPalette::Base, BG_COLOR);
+  logPal.setColor(QPalette::Base, QColor(35, 35, 35));
   m_Log->setPalette(logPal);
   m_Log->setSelectionMode(QAbstractItemView::NoSelection);
   m_Log->setMovement(QListView::Static);
@@ -308,7 +308,7 @@ void MainWindow::AddLogQ(EosLog::LOG_Q& logQ)
       if (logMsg.text.c_str())
         msgText = QString::fromUtf8(logMsg.text.c_str());
 
-      QString itemText = QString("[ %1:%2:%3 ]  %4").arg(t->tm_hour, 2).arg(t->tm_min, 2, 10, QChar('0')).arg(t->tm_sec, 2, 10, QChar('0')).arg(msgText);
+      QString itemText = QString("[%1:%2:%3] %4").arg(t->tm_hour, 2, 10, QChar('0')).arg(t->tm_min, 2, 10, QChar('0')).arg(t->tm_sec, 2, 10, QChar('0')).arg(msgText);
 
       if (m_LogFile.isOpen())
       {
@@ -319,7 +319,7 @@ void MainWindow::AddLogQ(EosLog::LOG_Q& logQ)
       QListWidgetItem* item = new QListWidgetItem(itemText);
       switch (logMsg.type)
       {
-        case EosLog::LOG_MSG_TYPE_DEBUG: item->setForeground(MUTED_COLOR); break;
+        case EosLog::LOG_MSG_TYPE_DEBUG: item->setForeground(QColor(180, 180, 180)); break;
 
         case EosLog::LOG_MSG_TYPE_WARNING: item->setForeground(WARNING_COLOR); break;
 
