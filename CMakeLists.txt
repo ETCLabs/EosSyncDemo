@@ -66,17 +66,23 @@ if(WIN32)
     "../EosSyncLib/EosSyncLib/EosTcp_Win.cpp"
     "../EosSyncLib/EosSyncLib/EosUdp_Win.cpp"
   )
+
+  set(RESOURCE_FILES
+    "EosSyncDemo/EosSyncDemo.rc"
+    "EosSyncDemo/icon1.ico"
+  )
 elseif(APPLE)
   set(EOS_SYNC_LIB_SOURCES ${EOS_SYNC_LIB_SOURCES}
     "../EosSyncLib/EosSyncLib/EosTcp_Mac.cpp"
     "../EosSyncLib/EosSyncLib/EosUdp_Mac.cpp"
   )
-endif()
 
-set(RESOURCE_FILES
-  "EosSyncDemo/EosSyncDemo.rc"
-  "EosSyncDemo/icon1.ico"
-)
+  file(GLOB BUNDLE_RESOURCE_FILES
+    "eos.icns"
+  )
+  set_source_files_properties(${BUNDLE_RESOURCE_FILES} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+  source_group("Resources" FILES ${BUNDLE_RESOURCE_FILES})
+endif()
 
 add_compile_definitions(NOMINMAX)
 
