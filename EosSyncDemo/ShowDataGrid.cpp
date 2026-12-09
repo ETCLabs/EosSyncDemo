@@ -19,6 +19,7 @@
 // THE SOFTWARE.
 
 #include "ShowDataGrid.h"
+#include "UI.h"
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -32,7 +33,7 @@ ShowDataDetails::ShowDataDetails(QWidget* parent)
   m_Text->setReadOnly(true);
   m_Text->setWordWrapMode(QTextOption::NoWrap);
   m_Text->setTabStopDistance(20);
-  m_Text->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+  m_Text->setFont(UI::FixedFont());
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -380,6 +381,7 @@ void ShowDataGrid::onTargetClicked(unsigned int targetType)
   {
     m_Details->SetDirty();
     m_Details->show();
+    emit requestUpdate();
   }
 }
 

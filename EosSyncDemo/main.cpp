@@ -23,6 +23,7 @@
 #include "EosTimer.h"
 #include "QtInclude.h"
 #include "MainWindow.h"
+#include "UI.h"
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -32,6 +33,7 @@ int main(int argc, char* argv[])
 
   QApplication app(argc, argv);
 
+  UI::FixedFont();
   app.setDesktopSettingsAware(false);
   app.styleHints()->setColorScheme(Qt::ColorScheme::Dark);
   app.setStyle(QStyleFactory::create("Fusion"));

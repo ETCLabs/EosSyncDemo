@@ -92,6 +92,9 @@ public:
 
   static void TimestampToStr(const time_t& timestamp, QString& str);
 
+signals:
+  void requestUpdate();
+
 private slots:
   void onTargetClicked(unsigned int targetType);
 

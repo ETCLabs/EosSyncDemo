@@ -71,6 +71,7 @@ public:
   virtual void AddLogQ(EosLog::LOG_Q& logQ);
 
 private slots:
+  void updateData();
   void onTick();
   void onStartStopClicked(bool checked);
   void onClearLogClicked(bool checked);

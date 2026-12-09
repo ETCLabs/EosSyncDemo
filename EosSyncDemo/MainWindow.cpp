@@ -23,6 +23,7 @@
 #include "EosTimer.h"
 #include "ShowDataGrid.h"
 #include "EosTcp.h"
+#include "UI.h"
 #include <time.h>
 
 #ifdef WIN32
@@ -193,6 +194,7 @@ MainWindow::MainWindow(QWidget* parent /*=0*/, Qt::WindowFlags f /*=Qt::WindowFl
   splitter->addWidget(scrollArea);
 
   m_ShowDataGrid = new ShowDataGrid(scrollArea);
+  connect(m_ShowDataGrid, &ShowDataGrid::requestUpdate, this, &MainWindow::updateData);
   scrollArea->setWidget(m_ShowDataGrid);
 
   QWidget* logBase = new QWidget(splitter);
@@ -210,7 +212,7 @@ MainWindow::MainWindow(QWidget* parent /*=0*/, Qt::WindowFlags f /*=Qt::WindowFl
   m_Log->setPalette(logPal);
   m_Log->setSelectionMode(QAbstractItemView::NoSelection);
   m_Log->setMovement(QListView::Static);
-  m_Log->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+  m_Log->setFont(UI::FixedFont());
   logLayout->addWidget(m_Log, 0, 0, 1, 2);
 
   QPushButton* button = new QPushButton("Clear Log", logBase);
@@ -384,35 +386,42 @@ void MainWindow::SendText()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void MainWindow::onTick()
+void MainWindow::updateData()
 {
   EosSyncLib* eosSyncLib = m_EosSyncLibThread->LockEosSyncLib();
-  if (eosSyncLib)
+  if (!eosSyncLib)
+    return;
+
+  // update UI
+  if (eosSyncLib->IsConnected())
   {
-    // update UI
-    if (eosSyncLib->IsConnected())
-    {
-      m_SendText->setEnabled(true);
-      m_SendButton->setEnabled(true);
-    }
-    m_ShowDataGrid->Update(*eosSyncLib);
-    const EosSyncStatus& status = eosSyncLib->GetData().GetStatus();
-    if (status.GetDirty())
-    {
-      QPalette pal(palette());
-      pal.setColor(QPalette::ButtonText, Qt::white);
-      pal.setColor(QPalette::Button, (status.GetValue() == EosSyncStatus::SYNC_STATUS_COMPLETE) ? SUCCESS_COLOR : ERROR_COLOR);
-      m_StartStopButton->setPalette(pal);
-    }
-    eosSyncLib->ClearDirty();
-
-    // flush log messages
-    EosLog::LOG_Q logQ;
-    eosSyncLib->GetLog().Flush(logQ);
-    AddLogQ(logQ);
-
-    m_EosSyncLibThread->UnlockEosSyncLib();
+    m_SendText->setEnabled(true);
+    m_SendButton->setEnabled(true);
   }
+  m_ShowDataGrid->Update(*eosSyncLib);
+  const EosSyncStatus& status = eosSyncLib->GetData().GetStatus();
+  if (status.GetDirty())
+  {
+    QPalette pal(palette());
+    pal.setColor(QPalette::ButtonText, Qt::white);
+    pal.setColor(QPalette::Button, (status.GetValue() == EosSyncStatus::SYNC_STATUS_COMPLETE) ? SUCCESS_COLOR : ERROR_COLOR);
+    m_StartStopButton->setPalette(pal);
+  }
+  eosSyncLib->ClearDirty();
+
+  // flush log messages
+  EosLog::LOG_Q logQ;
+  eosSyncLib->GetLog().Flush(logQ);
+  AddLogQ(logQ);
+
+  m_EosSyncLibThread->UnlockEosSyncLib();
+}
+
+////////////////////////////////////////////////////////////////////////////////
+
+void MainWindow::onTick()
+{
+  updateData();
 
   if (!m_EosSyncLibThread->isRunning())
   {
