@@ -81,16 +81,17 @@ void ShowDataDetails::Update(const EosSyncData::TARGETLIST_DATA& targetListData)
   for (EosSyncData::TARGETLIST_DATA::const_iterator i = targetListData.begin(); i != targetListData.end(); i++)
   {
     EosTarget::EnumEosTargetType type = static_cast<EosTarget::EnumEosTargetType>(m_TargetType);
+    bool hasTargetList = EosTarget::HasTargetList(type);
 
     int listId = i->first;
-    if (type == EosTarget::EOS_TARGET_CUE && listId <= 0 && targetListData.size() > 1)
+    if (hasTargetList && listId <= 0 && targetListData.size() > 1)
       continue;
 
     const EosTargetList* targetList = i->second;
     const EosTargetList::TARGETS& targets = targetList->GetTargets();
 
     qStr = EosTarget::GetNameForTargetType(type);
-    if (type == EosTarget::EOS_TARGET_CUE && listId > 0)
+    if (hasTargetList && listId > 0)
       qStr.append(QString(" list %1").arg(listId));
     if (!text.isEmpty())
       text.append("\n");
