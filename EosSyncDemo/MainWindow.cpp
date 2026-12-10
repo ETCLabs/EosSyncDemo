@@ -33,7 +33,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-#define APP_VERSION "1.0.0.4"
+#define APP_VERSION "1.0.0.5"
 #define SETTING_IP "IP"
 #define SETTING_PORT "Port"
 #define SETTING_SEND_TEXT "SendText"
@@ -122,7 +122,7 @@ void EosSyncLibThread::run()
     if (!m_EosSyncLib.IsRunning())
       m_Run = false;
     m_Mutex.unlock();
-    EosTimer::SleepMS(10);
+    EosTimer::SleepMS(1);
   }
 
   // destroy
@@ -192,6 +192,7 @@ MainWindow::MainWindow(QWidget* parent /*=0*/, Qt::WindowFlags f /*=Qt::WindowFl
   QScrollArea* scrollArea = new QScrollArea(splitter);
   scrollArea->setWidgetResizable(true);
   splitter->addWidget(scrollArea);
+  splitter->setStretchFactor(0, 2);
 
   m_ShowDataGrid = new ShowDataGrid(scrollArea);
   connect(m_ShowDataGrid, &ShowDataGrid::requestUpdate, this, &MainWindow::updateData);
@@ -200,6 +201,7 @@ MainWindow::MainWindow(QWidget* parent /*=0*/, Qt::WindowFlags f /*=Qt::WindowFl
   QWidget* logBase = new QWidget(splitter);
   QGridLayout* logLayout = new QGridLayout(logBase);
   splitter->addWidget(logBase);
+  splitter->setStretchFactor(1, 3);
 
   m_LogDepth = m_Settings.value(SETTING_LOG_DEPTH, m_LogDepth).toInt();
   if (m_LogDepth < 1)

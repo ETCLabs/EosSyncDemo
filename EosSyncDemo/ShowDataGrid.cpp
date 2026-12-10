@@ -285,25 +285,22 @@ void ShowDataGrid::Update(EosSyncLib& eosSyncLib)
       if (j != showData.end())
       {
         // check status of each list of this target type
+        targetTypeComplete = true;
         const EosSyncData::TARGETLIST_DATA& targetListData = j->second;
         for (EosSyncData::TARGETLIST_DATA::const_iterator k = targetListData.begin(); k != targetListData.end(); k++)
         {
           EosTargetList* targetList = k->second;
 
-          totalTargets += targetList->GetNumTargets();
-          const EosTargetList::sInitialSyncInfo& initialSyncInfo = targetList->GetInitialSync();
-          if (!initialSyncInfo.complete)
-            initialSyncComplete = false;
-          initialSyncTotal += initialSyncInfo.count;
-          initialSyncTotalCompleted += (initialSyncInfo.complete ? initialSyncInfo.count : targetList->GetNumTargets());
-
           const EosSyncStatus& status = targetList->GetStatus();
           status.GetTimestamp();
           switch (status.GetValue())
           {
-            case EosSyncStatus::SYNC_STATUS_RUNNING: targetTypeRunning = true; break;
-
-            case EosSyncStatus::SYNC_STATUS_COMPLETE: targetTypeComplete = true; break;
+            case EosSyncStatus::SYNC_STATUS_RUNNING:
+              totalTargets = initialSyncTotal = initialSyncTotalCompleted = 0;  // while running, show progress of each target individually
+              targetTypeRunning = true;
+              break;
+            case EosSyncStatus::SYNC_STATUS_COMPLETE: break;
+            default: targetTypeComplete = false; break;
           }
 
           if (status.GetValue() != EosSyncStatus::SYNC_STATUS_UNINTIALIZED)
@@ -312,6 +309,13 @@ void ShowDataGrid::Update(EosSyncLib& eosSyncLib)
               mostRecentTimestamp = status.GetTimestamp();
             gotMostRecentTimestamp = true;
           }
+
+          totalTargets += targetList->GetNumTargets();
+          const EosTargetList::sInitialSyncInfo& initialSyncInfo = targetList->GetInitialSync();
+          if (!initialSyncInfo.complete)
+            initialSyncComplete = false;
+          initialSyncTotal += initialSyncInfo.count;
+          initialSyncTotalCompleted += (initialSyncInfo.complete ? initialSyncInfo.count : targetList->GetNumTargets());
         }
 
         if (m_Details && m_Details->isVisible() && m_Details->GetTargetType() == static_cast<unsigned int>(type))

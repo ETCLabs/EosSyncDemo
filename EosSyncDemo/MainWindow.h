@@ -66,7 +66,7 @@ public:
   MainWindow(QWidget* parent = 0, Qt::WindowFlags f = Qt::WindowFlags());
   virtual ~MainWindow();
 
-  virtual QSize sizeHint() const { return QSize(640, 480); }
+  virtual QSize sizeHint() const { return QSize(900, 660); }
   virtual void AddLogInfo(const QString& text);
   virtual void AddLogQ(EosLog::LOG_Q& logQ);
 
