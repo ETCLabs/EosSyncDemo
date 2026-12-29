@@ -303,7 +303,7 @@ void ShowDataGrid::Update(EosSyncLib& eosSyncLib)
             default: targetTypeComplete = false; break;
           }
 
-          if (status.GetValue() != EosSyncStatus::SYNC_STATUS_UNINTIALIZED)
+          if (status.GetValue() != EosSyncStatus::SYNC_STATUS_UNINITIALIZED)
           {
             if (!gotMostRecentTimestamp || status.GetTimestamp() > mostRecentTimestamp)
               mostRecentTimestamp = status.GetTimestamp();

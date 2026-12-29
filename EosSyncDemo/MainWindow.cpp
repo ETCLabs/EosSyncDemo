@@ -33,7 +33,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-#define APP_VERSION "1.0.0.5"
+#define APP_VERSION "1.0.0.6"
 #define SETTING_IP "IP"
 #define SETTING_PORT "Port"
 #define SETTING_SEND_TEXT "SendText"
